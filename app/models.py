@@ -2,6 +2,9 @@ from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey
 from sqlalchemy.orm import relationship
 from app.database import Base
 
+# -------------------------
+# RECINTOS
+# -------------------------
 
 class Recinto(Base):
     __tablename__ = "recintos"
@@ -13,6 +16,10 @@ class Recinto(Base):
 
     eventos = relationship("Evento", back_populates="recinto")
 
+
+# -------------------------
+# EVENTOS
+# -------------------------
 
 class Evento(Base):
     __tablename__ = "eventos"

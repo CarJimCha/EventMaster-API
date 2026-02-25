@@ -14,6 +14,10 @@ app = FastAPI()
 def root():
     return {"mensaje": "Bienvenido a EventMaster API"}
 
+
+# -------------------------
+# RECINTOS
+# -------------------------
 @app.post("/recintos/", response_model=schemas.RecintoRead)
 def crear_recinto(recinto: schemas.RecintoCreate, db: Session = Depends(get_db)):
     nuevo_recinto = models.Recinto(**recinto.model_dump())
@@ -38,6 +42,7 @@ def obtener_recinto(recinto_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Recinto no encontrado")
 
     return recinto
+
 
 @app.put("/recintos/{recinto_id}", response_model=schemas.RecintoRead)
 def actualizar_recinto(recinto_id: int, datos: schemas.RecintoUpdate, db: Session = Depends(get_db)):
@@ -68,6 +73,9 @@ def eliminar_recinto(recinto_id: int, db: Session = Depends(get_db)):
     return {"mensaje": "Recinto eliminado correctamente"}
 
 
+# -------------------------
+# EVENTOS
+# -------------------------
 @app.post("/eventos/", response_model=schemas.EventoRead)
 def crear_evento(evento: schemas.EventoCreate, db: Session = Depends(get_db)):
 
